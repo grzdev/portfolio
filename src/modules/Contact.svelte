@@ -1,255 +1,174 @@
-<script>
+<script lang="ts">
   import Icon from "@iconify/svelte";
-  import Image from "../images/together.png";
-  import { fade, fly } from "svelte/transition";
+  import { fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
+  import { openCvModal } from "$lib/stores/cvModal";
+
+  const EMAIL = "damilolaoyeniyi13@gmail.com";
+  let copied = false;
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      copied = true;
+      setTimeout(() => {
+        copied = false;
+      }, 2200);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  }
+
+  const socials = [
+    {
+      name: "github",
+      href: "https://github.com/grzdev",
+      icon: "teenyicons:github-solid",
+    },
+    {
+      name: "linkedin",
+      href: "https://www.linkedin.com/in/dami-oyeniyi-97805b23a/",
+      icon: "fa:linkedin",
+    },
+    {
+      name: "gmail",
+      href: `mailto:${EMAIL}?subject=Let's%20Work%20Together!`,
+      icon: "bxl:gmail",
+    },
+    {
+      name: "x / twitter",
+      href: "https://x.com/3sentry5",
+      icon: "prime:twitter",
+    },
+    {
+      name: "discord",
+      href: "https://discord.com/users/752124227720577094",
+      icon: "simple-icons:discord",
+    },
+    {
+      name: "instagram",
+      href: "https://www.instagram.com/dmidev_/?next=%2F",
+      icon: "teenyicons:instagram-solid",
+    },
+  ];
 </script>
 
-<div
-  class="flex flex-col sm:flex-col md:flex-col text-gray-200 justify-center items-center mt-[1rem] sm:mt-[] md:mt-[0rem] md:mb-[3rem] gap-[-1rem] sm:gap-[1rem] md:gap-[1rem]"
+<section
+  class="flex-1 flex items-center justify-center px-5 sm:px-8 py-6 md:py-0"
 >
-  <div class="flex justify-center items-center flex-col">
-    <h1
-      in:fade
-      class="text-gray-300 font-mono hover:text-white transition duration-500 ease-in-out text-2xl sm:text-5xl md:text-5xl font-bold font-mono w-[20rem] sm:w-[35rem] md:w-[35rem] text-center mt-[1rem]"
+  <div class="w-full max-w-2xl flex flex-col items-center text-center">
+    <div in:fly={{ y: 10, duration: 300, easing: cubicOut }}>
+      <p class="font-mono text-xs uppercase tracking-widest text-[#76c3ff] mb-2">
+        get in touch
+      </p>
+      <h1 class="font-mono text-2xl sm:text-4xl font-bold text-white leading-tight">
+        let's make great stuff together.
+      </h1>
+    </div>
+
+    <div
+      in:fly={{ y: 14, duration: 360, delay: 70, easing: cubicOut }}
+      class="w-full mt-7 p-6 sm:p-8 bg-[#0a101f]/90 border border-[#76c3ff]/25 rounded-tl-2xl rounded-br-2xl shadow-2xl shadow-black/50 space-y-6"
     >
-      let's make great stuff together!
-    </h1>
-  </div>
-  <div
-    class="flex flex-col mt-[2rem] sm:mt-[1rem] md:mt-[1rem] mb-[3rem] sm:mb-[3rem] md:mb-[0rem] move-container"
-  >
-    <div class="flip-card" transition:fly={{ y: "100%", duration: 1000 }}>
-      <div class="flip-front justify-center items-center flex flex-col">
-        <h1
-          class="text-gray-200 text-sm sm:text-xl md:text-xl mt-[-4rem] sm:mt-[-2rem] md:mt-[-3rem] font-mono font-bold text-center w-[17rem] sm:w-[25rem] md:w-[25rem]"
-        >
-          feel free to get in touch with me on my socials if you wish to work
-          together.
-        </h1>
-        <div
-          class="w-[14rem] sm:w-[25rem] md:w-[26rem] gap-[2rem] mt-[2rem] flex flex-wrap justify-center items-center"
-        >
-          <div class="flex flex-col gap-[0.4rem] justify-center items-center">
-            <a
-              href="https://github.com/grzdev"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button class="">
-                <span>
-                  <!-- github  -->
-                  <Icon icon="teenyicons:github-solid" />
-                </span>
-              </button>
-            </a>
-            <h1
-              class="text-gray-200 text-sm sm:text-lg md:text-lg font-mono font-bold"
-            >
-              github
-            </h1>
-          </div>
-
-          <div class="flex flex-col gap-[0.4rem] justify-center items-center">
-            <a
-              href="https://www.linkedin.com/in/dami-oyeniyi-97805b23a/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button class="">
-                <span>
-                  <!-- linkedin  -->
-                  <Icon icon="fa:linkedin" />
-                </span>
-              </button>
-            </a>
-            <h1
-              class="text-gray-200 text-sm sm:text-lg md:text-lg font-mono font-bold"
-            >
-              linkedin
-            </h1>
-          </div>
-
-          <div class="flex flex-col gap-[0.4rem] justify-center items-center">
-            <a
-              href="https://discord.com/users/752124227720577094"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button class="">
-                <span>
-                  <!-- discord  -->
-                  <Icon icon="simple-icons:discord" />
-                </span>
-              </button>
-            </a>
-            <h1
-              class="text-gray-200 text-sm sm:text-lg md:text-lg font-mono font-bold"
-            >
-              discord
-            </h1>
-          </div>
-
-          <div class="flex flex-col gap-[0.4rem] justify-center items-center">
-            <a
-              href="https://www.instagram.com/dmidev_/?next=%2F"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button class="">
-                <span>
-                  <!-- instagram  -->
-                  <Icon icon="teenyicons:instagram-solid" />
-                </span>
-              </button>
-            </a>
-            <h1
-              class="text-gray-200 text-sm sm:text-lg md:text-lg font-mono font-bold"
-            >
-              instagram
-            </h1>
-          </div>
-
-          <div class="flex flex-col gap-[0.4rem] justify-center items-center">
-            <a
-              href="mailto:damilolaoyeniyi13@gmail.com?subject=Let's%20Work%20Together!"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button class="">
-                <span>
-                  <!-- gmail  -->
-                  <Icon icon="bxl:gmail" />
-                </span>
-              </button>
-            </a>
-            <h1
-              class="text-gray-200 text-sm sm:text-lg md:text-lg font-mono font-bold"
-            >
-              gmail
-            </h1>
-          </div>
-
-          <div class="flex flex-col gap-[0.4rem] justify-center items-center">
-            <a
-              href="https://x.com/3sentry5"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button class="">
-                <span>
-                  <!-- x/twitter  -->
-                  <Icon icon="prime:twitter" />
-                </span>
-              </button>
-            </a>
-            <h1
-              class="text-gray-200 text-sm sm:text-lg md:text-lg font-mono font-bold"
-            >
-              x/twitter
-            </h1>
-          </div>
+      <!-- One-click Copy Email Bar -->
+      <div
+        class="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10"
+      >
+        <div class="flex items-center gap-2.5 min-w-0">
+          <Icon icon="lucide:mail" class="text-[#76c3ff] text-lg shrink-0" />
+          <span class="font-mono text-xs sm:text-sm text-gray-200 truncate">
+            {EMAIL}
+          </span>
         </div>
+
+        <button
+          type="button"
+          on:click={copyEmail}
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold active:scale-95 transition-all duration-200 shrink-0 {copied
+            ? 'bg-emerald-400 text-slate-950 scale-[1.03]'
+            : 'bg-[#39a7fe] hover:bg-[#5bb7ff] text-slate-950'}"
+        >
+          <Icon icon={copied ? "lucide:check" : "lucide:copy"} class="text-sm" />
+          <span>{copied ? "copied!" : "copy email"}</span>
+        </button>
+      </div>
+
+      <!-- Tactile Social Grid (trimmed concentric 3D shell) -->
+      <div class="grid grid-cols-3 gap-5 sm:gap-6 pt-1">
+        {#each socials as social, i}
+          <a
+            href={social.href}
+            target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+            rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+            in:fly={{ y: 10, duration: 280, delay: 100 + i * 35, easing: cubicOut }}
+            class="flex flex-col items-center gap-2 group"
+          >
+            <div class="social-3d">
+              <span>
+                <Icon icon={social.icon} />
+              </span>
+            </div>
+            <span class="font-mono text-xs sm:text-sm text-gray-300 group-hover:text-white font-semibold transition-colors">
+              {social.name}
+            </span>
+          </a>
+        {/each}
+      </div>
+
+      <!-- Quick CV Preview Footer -->
+      <div class="pt-2 border-t border-white/10 flex justify-center">
+        <button
+          type="button"
+          on:click={openCvModal}
+          class="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-[#76c3ff] hover:text-white font-semibold transition-colors group"
+        >
+          <Icon icon="mdi:file-document-outline" class="text-base" />
+          <span>preview or download my cv</span>
+          <Icon icon="lucide:arrow-right" class="text-sm group-hover:translate-x-0.5 transition-transform" />
+        </button>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <style>
-  .flip-card {
-    position: relative;
-    width: 37rem;
-    height: 28rem;
-    transition: transform 0.5s;
-    transform-style: preserve-3d;
+  .social-3d {
+    padding: 2px 3px 3px 3px;
+    background-color: #111622;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 1.05rem;
+    transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  @media (max-width: 640px) {
-    /* Set different width and height for smaller screens */
-    .flip-card {
-      width: 21rem;
-      height: 34rem;
-    }
+  a:hover .social-3d {
+    border-color: rgba(118, 195, 255, 0.9);
   }
 
-  .flip-container:hover .flip-card {
-    transform: rotateY(-180deg);
-  }
-
-  .flip-front,
-  .flip-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-  }
-  .flip-front {
-    background-image: url("../images/bg1.jpeg"); /* Move background image to flip-front */
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    border-radius: 1rem 0 1rem 0;
-  }
-
-  .flip-back {
-    transform: rotateY(180deg);
-    background-color: #1a2c50;
-    border-radius: 1rem 0 1rem 0;
-  }
-  .move-container {
-    animation: move 2.5s ease-in-out infinite;
-  }
-
-  @keyframes move {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-9px);
-    }
-  }
-
-  button {
-    padding: 0.1em 0.25em;
-    width: 6.2em;
-    height: 4.2em;
-    background-color: #212121;
-    border: 0.08em solid #fff;
-    border-radius: 2rem;
-    font-size: 13px;
-    font-family: monospace;
-  }
-
-  button span {
-    position: relative;
+  .social-3d > span {
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-weight: 700;
-    bottom: 0.4em;
-    width: 3.7em;
-    height: 2.2em;
-    background: rgb(12, 32, 56);
-    background: linear-gradient(
-      304deg,
-      rgba(12, 32, 56, 1) 0%,
-      rgba(57, 167, 254, 1) 100%
-    );
-
-    border-radius: 1.4rem;
-    font-size: 1.5em;
-    color: #fff;
-    border: 0.08em solid #fff;
-    box-shadow: 0 0.4em 0.1em 0.019em #d3d1d1;
+    justify-content: center;
+    width: 3.3rem;
+    height: 2.25rem;
+    background: linear-gradient(304deg, #0c2038 0%, #39a7fe 100%);
+    border-radius: 0.88rem;
+    font-size: 1.3rem;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    transform: translateY(-3px);
+    box-shadow: 0 3px 0 0 rgba(211, 209, 209, 0.92);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.22s ease;
   }
 
-  button span:hover {
-    transition: all 0.5s;
-    transform: translate(0, 0.4em);
-    box-shadow: 0 0 0 0 #d3d1d1;
+  a:hover .social-3d > span {
+    transform: translateY(0);
+    box-shadow: 0 0 0 0 rgba(211, 209, 209, 0.92);
+    filter: brightness(1.07);
   }
 
-  button span:not(hover) {
-    transition: all 1s;
+  a:active .social-3d > span {
+    transform: translateY(1px) scale(0.97);
   }
 </style>

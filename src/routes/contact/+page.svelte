@@ -1,30 +1,9 @@
-<!-- javascript -->
-<script>
-  // imports
-  import LoadScreen from "../../components/LoadScreen.svelte";
+<script lang="ts">
   import Contact from "../../modules/Contact.svelte";
-  import Navbar from "../../modules/Navbar.svelte";
-  let menuOpen = false;
-
-  // LoadScreen
-  let isLoading = true;
-  setTimeout(() => {
-    isLoading = false;
-  }, 2000);
 </script>
 
-<!-- html -->
-{#if isLoading}
-  <LoadScreen />
-{:else}
-  <div>
-    <Navbar {menuOpen} on:toggleMenu={() => (menuOpen = !menuOpen)} />
-    <Contact />
-  </div>
-{/if}
+<svelte:head>
+  <title>Contact | Dami Oyeniyi</title>
+</svelte:head>
 
-<style lang="postcss">
-  :global(html) {
-    background-color: black;
-  }
-</style>
+<Contact />

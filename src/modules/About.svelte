@@ -1,316 +1,171 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import Avatar from "../images/3dPortraitt2.png";
-  import { fade, fly } from "svelte/transition";
+  import { crossfade, fade, fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
   import Icon from "@iconify/svelte";
+  import { openCvModal, CV_URL, CV_FILENAME } from "$lib/stores/cvModal";
 
-  let fadeIn = false;
-  onMount(() => {
-    setTimeout(() => {
-      fadeIn = true;
-    }, 200);
+  type AboutTab = "bio" | "stack";
+  let activeTab: AboutTab = "bio";
+
+  const [sendAbout, receiveAbout] = crossfade({
+    duration: 260,
+    easing: cubicOut,
   });
 
-  let flippedCardId: number | null = null; // Track the flipped card
-  const toggleFlip = (id: number) => {
-    flippedCardId = flippedCardId === id ? null : id;
-  };
-
-  const handleKeyDown = (event: KeyboardEvent, id: number) => {
-    if (event.key === "Enter" || event.key === " ") {
-      toggleFlip(id);
-    }
-  };
+  const stackItems = [
+    { icon: "skill-icons:typescript", name: "typescript" },
+    { icon: "skill-icons:javascript", name: "javascript" },
+    { icon: "devicon:react", name: "react" },
+    { icon: "logos:nextjs-icon", name: "next.js" },
+    { icon: "devicon:svelte", name: "svelte" },
+    { icon: "devicon:tailwindcss", name: "tailwind" },
+    { icon: "logos:threejs", name: "three.js" },
+    { icon: "devicon:nodejs", name: "node.js" },
+    { icon: "devicon:python", name: "python" },
+    { icon: "logos:vitejs", name: "vite" },
+    { icon: "devicon:git", name: "git" },
+    { icon: "logos:blender", name: "blender" },
+  ];
 </script>
 
-<div
-  class="flex justify-center items-center flex-col sm:flex-col md:flex-row mt-[1rem] md:mt-[1rem] md:mb-[2rem] gap-[8rem] sm:gap-[8rem] md:gap-[6rem]"
+<section
+  class="flex-1 flex items-center justify-center px-5 sm:px-8 lg:px-14 py-6 md:py-0"
 >
-  <div class="flex justify-center items-center flex-col fade-transition">
-    <img
-      src={Avatar}
-      in:fade={{ duration: 1500 }}
-      alt="Avatar"
-      class="rounded-full w-[12rem] md:w-[15rem] mt-[] sm:mt-[] md:mt-[-1rem]"
-    />
-    <h1
-      in:fade={{ duration: 1500 }}
-      class="text-4xl sm:text-5xl md:text-4xl text-gray-300 font-mono hover:text-white transition duration-500 ease-in-out font-mono font-bold mt-[1rem] sm:mt-[1rem] md:mt-[1rem]"
-    >
-      Dami
-    </h1>
-    <h1
-      in:fade={{ duration: 1500 }}
-      class="text-4xl sm:text-5xl md:text-4xl text-gray-300 font-mono hover:text-white transition duration-500 ease-in-out font-mono font-bold"
-    >
-      Oyeniyi
-    </h1>
-    <div class="mt-[1rem] md:mt-[1.5rem]">
-      <a
-        href="https://docs.google.com/document/d/1-uH3fALtNXvl1HbSjqLyRce0pkWXDjvO-Lg_kum4K_I/edit?usp=sharing"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <button class="mt-[0.9rem] md:mt-[0.5rem]">
-          <span class="flex justify-center items-center gap-[0.5rem]">
-            cv <Icon icon="memory:arrow-right" /></span
-          >
-        </button>
-      </a>
-    </div>
-  </div>
-
   <div
-    class="flip-container move-container mt-[-5rem] sm:mt-[-4rem] md:mt-[1rem] mb-[3rem] md:mb-[0]"
-    transition:fly={{ y: "100%", duration: 1000 }}
+    class="max-w-[72rem] w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14"
   >
+    <!-- Left Identity & CV Column -->
     <div
-      class="flip-card {flippedCardId === 1 ? 'flipped' : ''}"
-      on:click={() => toggleFlip(1)}
-      on:keydown={(e) => handleKeyDown(e, 1)}
-      role="button"
-      tabindex="0"
+      class="flex flex-col items-center text-center shrink-0"
+      in:fly={{ y: 12, duration: 360, easing: cubicOut }}
     >
-      <div class="flip-front justify-center items-center flex flex-col">
-        <h1
-          class="text-gray-200 text-sm sm:text-lg md:text-lg mt-[-2rem] sm:mt-[-1rem] md:mt-[-2.2rem] font-mono font-bold text-center w-[18rem] sm:w-[30rem] md:w-[35rem]"
-        >
-          I build modern web products in an AI-accelerated world.
-        </h1>
-        <p
-          class="text-gray-200 text-sm sm:text-lg md:text-lg mt-[1rem] md:mt-[1.2rem] font-mono font-bold text-center w-[18rem] sm:w-[30rem] md:w-[35rem]"
-        >
-          I’m a software engineer specialising in scalable web applications with
-          React and TypeScript, focused on seemless and beautiful designs.
-        </p>
-        <p
-          class="text-gray-200 text-sm sm:text-lg md:text-lg mt-[1rem] md:mt-[1.2rem] font-mono font-bold text-center w-[18rem] sm:w-[30rem] md:w-[35rem]"
-        >
-          I work in an AI-assisted workflow, using tools like GitHub Copilot and
-          ChatGPT to prototype fast without compromising engineering standards.
-          Speed matters, so does precision.
-        </p>
-        <p
-          class="text-gray-200 text-sm sm:text-lg md:text-lg mt-[1rem] md:mt-[1.2rem] font-mono font-bold text-center w-[18rem] sm:w-[30rem] md:w-[35rem]"
-        >
-          My experience spans healthcare, automotive, fintech, AI-driven
-          products, and interactive 3D web experiences, working with both grown
-          product teams and independent clients<span class="underline">...</span
-          >
-        </p>
+      <div class="relative group">
+        <div
+          class="absolute -inset-2 rounded-full bg-[#39a7fe]/15 blur-xl group-hover:bg-[#39a7fe]/25 transition duration-500 pointer-events-none"
+        />
+        <img
+          src={Avatar}
+          alt="Dami Oyeniyi"
+          class="relative w-40 h-40 sm:w-48 sm:h-48 md:w-52 md:h-52 rounded-full object-cover ring-2 ring-[#76c3ff]/35 group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+        />
       </div>
 
+      <h1 class="font-mono text-3xl sm:text-4xl font-bold text-white mt-4 leading-tight">
+        Dami Oyeniyi
+      </h1>
+      <p class="font-mono text-xs sm:text-sm text-[#76c3ff] mt-1">
+        software engineer · lagos, nigeria
+      </p>
+
+      <div class="mt-5 flex flex-col items-center gap-2.5">
+        <button type="button" on:click={openCvModal} class="btn-3d">
+          <span>
+            view cv
+            <Icon icon="lucide:arrow-right" class="text-base" />
+          </span>
+        </button>
+
+        <a
+          href={CV_URL}
+          download={CV_FILENAME}
+          class="inline-flex items-center gap-1.5 font-mono text-xs text-gray-400 hover:text-[#76c3ff] transition"
+        >
+          <Icon icon="lucide:download" class="text-xs" />
+          <span>download pdf</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Tabbed Panel (2 Focused Tabs: About Me | Stack) -->
+    <div
+      in:fly={{ y: 14, duration: 380, delay: 70, easing: cubicOut }}
+      class="w-full max-w-[38rem] bg-[#0a101f]/90 border border-[#76c3ff]/25 rounded-tl-2xl rounded-br-2xl shadow-2xl shadow-black/50 overflow-hidden"
+    >
+      <!-- Panel Tabs with Sliding Indicator -->
       <div
-        class="flip-back justify-center items-center flex flex-col gap-[2rem]"
+        class="flex border-b border-white/10 bg-[#070b14] px-4 py-2.5 gap-2"
+        role="tablist"
+        aria-label="About Dami sections"
       >
-        <h1
-          class="text-gray-200 text-xl sm:text-3xl md:text-2xl font-mono font-bold mt-[-2rem] sm:mt-[] md:mt-[-2rem]"
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "bio"}
+          on:click={() => (activeTab = "bio")}
+          class="relative px-4 py-1.5 rounded-lg font-mono text-xs sm:text-sm font-semibold transition-colors duration-200 {activeTab === 'bio'
+            ? 'text-slate-950'
+            : 'text-gray-400 hover:text-gray-100'}"
         >
-          stack
-        </h1>
-        <div
-          class="grid grid-cols-3 gap-[1rem] md:gap-[2.5rem] gap-y-[2rem] md:sm:gap-y-[0]"
+          {#if activeTab === "bio"}
+            <span
+              in:receiveAbout={{ key: "about-tab-pill" }}
+              out:sendAbout={{ key: "about-tab-pill" }}
+              class="absolute inset-0 rounded-lg bg-[#39a7fe]"
+            />
+          {/if}
+          <span class="relative z-10">about me</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "stack"}
+          on:click={() => (activeTab = "stack")}
+          class="relative px-4 py-1.5 rounded-lg font-mono text-xs sm:text-sm font-semibold transition-colors duration-200 {activeTab === 'stack'
+            ? 'text-slate-950'
+            : 'text-gray-400 hover:text-gray-100'}"
         >
-          <div
-            class="flex flex-col justify-center items-center gap-[0.5rem] md:gap-[0.6rem]"
-          >
-            <Icon icon="skill-icons:javascript" class="text-4xl md:text-4xl" />
-            <h1
-              class=" text-[0.8rem] md:text-[1.2rem] text-gray-300 font-semibold font-mono"
-            >
-              javascript
-            </h1>
+          {#if activeTab === "stack"}
+            <span
+              in:receiveAbout={{ key: "about-tab-pill" }}
+              out:sendAbout={{ key: "about-tab-pill" }}
+              class="absolute inset-0 rounded-lg bg-[#39a7fe]"
+            />
+          {/if}
+          <span class="relative z-10">stack</span>
+        </button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="p-6 sm:p-7 min-h-[20.5rem] flex flex-col justify-center">
+        {#if activeTab === "bio"}
+          <div class="space-y-3.5 font-mono" in:fade={{ duration: 180 }}>
+            <h2 class="text-base sm:text-lg font-bold text-white leading-snug">
+              I build reliable web products, interactive 3D tools, and clean fixes.
+            </h2>
+
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              I'm a software engineer working across TypeScript, React, Next.js, Svelte, and Python—focused on responsive UI craft, performance, and code that holds up in production.
+            </p>
+
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              I pair modern AI-assisted workflows with strict testing and code review discipline: ramping up fast on unfamiliar codebases without sacrificing engineering standards.
+            </p>
+
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              My work spans clinical 3D simulations, cross-border health insurance platforms, healthcare EMR tools, and <a href="/projects?tab=production" class="text-[#76c3ff] hover:text-white underline underline-offset-4 font-semibold transition-colors">verified upstream open-source work</a>.
+            </p>
           </div>
 
-          <div
-            class="flex flex-col justify-center items-center gap-[0.5rem] md:gap-[0.6rem]"
-          >
-            <Icon icon="skill-icons:typescript" class="text-4xl md:text-4xl" />
-            <h1
-              class=" text-[0.8rem] md:text-[1.2rem] text-gray-300 font-semibold font-mono"
-            >
-              typescript
-            </h1>
+        {:else}
+          <div in:fade={{ duration: 180 }}>
+            <div class="grid grid-cols-3 sm:grid-cols-4 gap-3.5 sm:gap-4">
+              {#each stackItems as item, i}
+                <div
+                  in:fly={{ y: 8, duration: 240, delay: i * 22, easing: cubicOut }}
+                  class="flex flex-col items-center justify-center gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-white/5 hover:border-[#76c3ff]/40 hover:-translate-y-0.5 hover:bg-white/[0.06] transition-all duration-200"
+                >
+                  <Icon icon={item.icon} class="text-3xl" />
+                  <span class="font-mono text-[11px] sm:text-xs text-gray-300 font-medium">
+                    {item.name}
+                  </span>
+                </div>
+              {/each}
+            </div>
           </div>
-
-          <div
-            class="flex flex-col justify-center items-center gap-[0.5rem] md:gap-[0.6rem]"
-          >
-            <Icon icon="devicon:react" class="text-4xl md:text-4xl" />
-            <h1
-              class=" text-[0.8rem] md:text-[1.2rem] text-gray-300 font-semibold font-mono"
-            >
-              react
-            </h1>
-          </div>
-
-          <div
-            class="flex flex-col justify-center items-center gap-[0.5rem] md:gap-[0.6rem]"
-          >
-            <Icon icon="devicon:tailwindcss" class="text-4xl md:text-4xl" />
-            <h1
-              class=" text-[0.8rem] md:text-[1.2rem] text-gray-300 font-semibold font-mono"
-            >
-              tailwind
-            </h1>
-          </div>
-
-          <div
-            class="flex flex-col justify-center items-center gap-[0.5rem] md:gap-[0.6rem]"
-          >
-            <Icon icon="devicon:chakraui" class="text-4xl md:text-4xl" />
-            <h1
-              class=" text-[0.8rem] md:text-[1.2rem] text-gray-300 font-semibold font-mono"
-            >
-              chakra ui
-            </h1>
-          </div>
-
-          <div
-            class="flex flex-col justify-center items-center gap-[0.5rem] md:gap-[0.6rem]"
-          >
-            <Icon icon="logos:figma" class="text-4xl md:text-4xl" />
-            <h1
-              class=" text-[0.8rem] md:text-[1.2rem] text-gray-300 font-semibold font-mono"
-            >
-              figma
-            </h1>
-          </div>
-
-          <div
-            class="flex flex-col justify-center items-center gap-[0.5rem] md:gap-[0.6rem]"
-          >
-            <Icon icon="devicon:svelte" class="text-4xl md:text-4xl" />
-            <h1
-              class=" text-[0.8rem] md:text-[1.2rem] text-gray-300 font-semibold font-mono"
-            >
-              svelte
-            </h1>
-          </div>
-
-          <div
-            class="flex flex-col justify-center items-center gap-[0.5rem] md:gap-[0.6rem]"
-          >
-            <Icon icon="logos:nextjs-icon" class="text-4xl md:text-4xl" />
-            <h1
-              class=" text-[0.8rem] md:text-[1.2rem] text-gray-300 font-semibold font-mono"
-            >
-              next js
-            </h1>
-          </div>
-
-          <div
-            class="flex flex-col justify-center items-center gap-[0.5rem] md:gap-[0.6rem]"
-          >
-            <Icon icon="logos:blender" class="text-4xl md:text-4xl" />
-            <h1
-              class=" text-[0.8rem] md:text-[1.2rem] text-gray-300 font-semibold font-mono"
-            >
-              blender
-            </h1>
-          </div>
-        </div>
+        {/if}
       </div>
     </div>
   </div>
-</div>
-
-<style>
-  .flip-card {
-    position: relative;
-    width: 38rem;
-    height: 32rem;
-    transition: transform 0.5s;
-    transform-style: preserve-3d;
-  }
-
-  .flip-container .flip-card.flipped {
-    transform: rotateY(-180deg);
-  }
-
-  @media (max-width: 640px) {
-    .flip-card {
-      width: 20rem;
-      height: 34rem;
-    }
-  }
-
-  .flip-front,
-  .flip-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-  }
-  .flip-front {
-    background-image: url("../images/bg1.jpeg"); /* Move background image to flip-front */
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    border-radius: 1rem 0 1rem 0;
-  }
-
-  .flip-back {
-    transform: rotateY(180deg);
-    background-color: #1a2c50;
-    border-radius: 1rem 0 1rem 0;
-  }
-
-  .move-container {
-    animation: move 2.5s ease-in-out infinite;
-  }
-
-  @keyframes move {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-9px);
-    }
-  }
-
-  button {
-    padding: 0.1em 0.25em;
-    width: 11.7em;
-    height: 5em;
-    background-color: #212121;
-    border: 0.08em solid #fff;
-    border-radius: 1rem 0 1rem 0;
-    font-size: 12px;
-    font-family: monospace;
-  }
-
-  button span {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: 700;
-    bottom: 0.4em;
-    width: 5em;
-    height: 2em;
-    background: rgb(12, 32, 56);
-    background: linear-gradient(
-      304deg,
-      rgba(12, 32, 56, 1) 0%,
-      rgba(57, 167, 254, 1) 100%
-    );
-
-    border-radius: 0.8rem 0 0.8rem 0;
-    font-size: 2.2em;
-    color: #fff;
-    border: 0.08em solid #fff;
-    box-shadow: 0 0.4em 0.1em 0.019em #d3d1d1;
-  }
-
-  button span:hover {
-    transition: all 0.5s;
-    transform: translate(0, 0.4em);
-    box-shadow: 0 0 0 0 #d3d1d1;
-  }
-
-  button span:not(hover) {
-    transition: all 1s;
-  }
-</style>
+</section>
