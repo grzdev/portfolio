@@ -232,13 +232,13 @@
                 href={item.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="relative h-40 md:h-44 xl:h-56 w-full overflow-hidden bg-[#070b14] block border-b border-white/5"
+                class="relative h-40 md:h-44 xl:h-56 w-full overflow-hidden {item.imageContain ? 'bg-white p-4 flex items-center justify-center' : 'bg-[#070b14] block'} border-b border-white/5"
               >
                 <img
                   src={item.image}
                   alt="{item.name} live preview"
                   loading="lazy"
-                  class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                  class="{item.imageContain ? 'max-h-full max-w-full object-contain' : 'w-full h-full object-cover object-top'} group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                 />
               </a>
 

@@ -33,6 +33,7 @@ export interface ProductionDelivery {
   secondaryUrl?: string;
   secondaryLabel?: string;
   image: string;
+  imageContain?: boolean;
 }
 
 export interface OpenSourceRepo {
@@ -121,11 +122,12 @@ export const productionWork: ProductionDelivery[] = [
     name: "Laborie Kiwi 3D Clinical E-Simulation",
     role: "Core Frontend & 3D Interaction Contributor",
     summary:
-      "Interactive clinical training simulation hosted on AWS Amplify guiding medical professionals through 6 vacuum-assisted delivery scenarios with custom WebGL/Three.js controls—work that directly inspired SpatialKit.",
-    tags: ["React", "TypeScript", "Three.js / 3D", "AWS Amplify"],
-    liveUrl: "https://main.d3o6gxpqvi4y87.amplifyapp.com/app?step=scenario-options",
-    liveLabel: "open live app",
-    image: laborieKiwiImg
+      "Interactive clinical training simulation for Laborie's Kiwi Vacuum-Assisted Delivery System guiding medical professionals through 6 delivery scenarios with custom WebGL/Three.js controls—work that directly inspired SpatialKit.",
+    tags: ["React", "TypeScript", "Three.js / 3D", "Clinical Simulation"],
+    liveUrl: "https://www.laborie.com/product/kiwi/",
+    liveLabel: "laborie.com/product/kiwi",
+    image: laborieKiwiImg,
+    imageContain: true
   },
   {
     id: "diaspora-health-cover",
